@@ -403,10 +403,19 @@
       border-radius: 16px;
       width: 100%;
       max-width: 600px;
-      max-height: 90vh;
+      max-height: 85dvh;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
       box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-card form {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
     }
 
     .modal-header {
@@ -415,11 +424,21 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-shrink: 0;
     }
 
     .modal-title { font-weight: 700; font-size: 1rem; }
     .modal-close { background: transparent; border: none; color: var(--text-muted); font-size: 1.4rem; cursor: pointer; }
-    .modal-body { padding: 1.25rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.85rem; }
+    
+    .modal-body { 
+      padding: 1.25rem 1.25rem 2.5rem 1.25rem; 
+      overflow-y: auto; 
+      flex: 1;
+      display: flex; 
+      flex-direction: column; 
+      gap: 0.85rem; 
+      -webkit-overflow-scrolling: touch;
+    }
 
     .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
     .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
@@ -563,6 +582,27 @@
 
       .nav-item.active { color: var(--primary); }
       .form-grid-2 { grid-template-columns: 1fr; }
+
+      /* Perbaikan Modal Khusus Layar HP & APK */
+      .modal-overlay {
+        padding: 0.5rem;
+        align-items: flex-end;
+      }
+
+      .modal-card {
+        max-height: 82vh;
+        max-height: 82dvh;
+        border-radius: 16px;
+        margin: auto;
+      }
+
+      .modal-header {
+        padding: 0.85rem 1rem;
+      }
+
+      .modal-body {
+        padding: 1rem 1rem 3.5rem 1rem;
+      }
     }
   </style>
 </head>
